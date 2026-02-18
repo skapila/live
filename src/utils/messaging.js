@@ -19,6 +19,7 @@ import store from '~/store';
 
 import makeLogger from './logging';
 
+
 const logger = makeLogger('messaging');
 
 const processResponses = (
@@ -336,3 +337,28 @@ export function createUAVOperationThunks({
     func(uavIds, options);
   });
 }
+
+
+export const sendGlobalOperation = async (type, payload) => {
+  try {
+    console.log(`Sending FW: ${type}`, payload);
+
+    const response = await messageHub.sendMessage({
+      type,
+      ...payload,
+    });
+
+    console.log(`Server response for ${type}:`, response);
+
+    return response;
+  } catch (error) {
+    console.error(`Global operation ${type} failed:`, error);
+    throw error;
+  }
+};
+
+export const sendClusterUpsert = (cluster) =>
+  sendGlobalOperation("X-BOTLAB-CLUSTER-UPSERT", cluster);
+
+export const sendClusterDissolve = (name) =>
+  sendGlobalOperation("X-BOTLAB-CLUSTER-DISSOLVE", { name });

@@ -70,6 +70,11 @@ const onlyWithFeature = (featureName, component) =>
  * components to have props, use a wrapper HOC.
  */
 export const componentRegistry = {
+  'cluster-manager': {
+    component: views.ClusterManagerPanel,
+    label: 'Clusters',
+    detachable: true,
+  },
   'beacon-list': {
     component: views.BeaconList,
     label: 'Beacons',
@@ -233,3 +238,4 @@ i18n.on('languageChanged', () => {
 export const Workbench = React.createContext(workbench);
 
 export default workbench;
+console.log('ClusterManagerPanel:', views.ClusterManagerPanel);

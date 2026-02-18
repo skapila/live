@@ -1,5 +1,5 @@
 /* global VERSION */
-
+import GroupWorkIcon from '@mui/icons-material/GroupWork';
 import Alarm from '@mui/icons-material/Alarm';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -143,6 +143,14 @@ const Sidebar = ({
             label={t('view.light-control')}
             component='light-control'
           />
+        )}
+        {hasShowControl && (
+          <Module
+          id='clusters'
+          icon={<Grain />}
+          label='Clusters'
+          component='cluster-manager'
+        />
         )}
         {hasShowControl && <hr />}
         {hasMissionEditor && (

@@ -20,6 +20,7 @@ import ShowControlPanel from './show-control';
 import UAVDetailsPanel from './uav-details';
 import UAVList from './uavs';
 import ThreeDTopLevelView from './three-d';
+import ClusterManagerPanel from './clusters';
 
 /* MapView not included as it is loaded lazily */
 
@@ -41,6 +42,7 @@ const views = {
   UAVDetailsPanel,
   UAVList,
   ThreeDTopLevelView,
+  ClusterManagerPanel,
 };
 
 export default views;

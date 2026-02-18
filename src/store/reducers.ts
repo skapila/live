@@ -73,6 +73,7 @@ import uploadReducer from '~/features/upload/slice';
 import versionCheckReducer from '~/features/version-check/slice';
 import weatherReducer from '~/features/weather/slice';
 import workbenchReducer from '~/features/workbench/slice';
+import clustersReducer from '~/features/clusters/slice';
 
 /**
  * The reducer function that is responsible for handling all dialog-related
@@ -148,6 +149,7 @@ const reducer = combineReducers({
   versionCheck: versionCheckReducer,
   weather: weatherReducer,
   workbench: workbenchReducer,
+  clusters: clustersReducer,
 });
 
 export default reducer;
